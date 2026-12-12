@@ -2,13 +2,13 @@
 
 # LCARS Fonts
 
-A small Home Assistant integration that shares the fonts in one folder with [LCARS Voice Skin](https://github.com/MessyBobHome/lcars-voice-skin), so your kiosks can use your own fonts without building anything. Drop a font into the folder and it shows in LCARS's Font picker by name.
+A small Home Assistant integration that shares your own fonts with [LCARS Voice Skin](https://github.com/MessyBobHome/lcars-voice-skin). Drop a font into one folder and it shows in LCARS's Font picker by name, on every kiosk.
 
 > **🤖 AI disclosure:** This integration was developed with substantial help from AI (Anthropic's Claude), which wrote most of the code, documentation and artwork under my direction. Please review it before installing, and report any issues you find.
 
-The fonts stay private. Home Assistant's `www` folder is served to anyone who knows the address, including through Nabu Casa. This folder isn't served on the web at all. Only signed-in Home Assistant users can get the fonts, over Home Assistant's own WebSocket connection, which LCARS already reaches through Kiosk Satellite.
+The fonts stay private. The folder isn't served on the web. Only signed-in Home Assistant users can get the fonts, over Home Assistant's own WebSocket connection, which LCARS reaches through Kiosk Satellite.
 
-> **⚠️ Only use fonts you have the rights to.** This integration shares them only with your own Home Assistant users, but check that each font's license allows using it this way.
+> **⚠️ Only use fonts you have the rights to.** Check that each font's license allows using it this way.
 
 ## Requirements
 
@@ -33,26 +33,26 @@ The fonts stay private. Home Assistant's `www` folder is served to anyone who kn
 
 [![Open your Home Assistant instance and start setting up LCARS Fonts.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lcars_fonts)
 
-Use the button, or go to **Settings > Devices & services > Add integration** and choose **LCARS Fonts**. There is nothing to configure, and it can only be added once. It makes the `lcars_fonts` folder in your config folder, next to `configuration.yaml`, if it isn't there yet.
+Use the button, or go to **Settings > Devices & services > Add integration** and choose **LCARS Fonts**. There's nothing to fill in, and it can only be added once. It makes a `lcars_fonts` folder next to `configuration.yaml`, if there isn't one yet.
 
 ## Adding fonts
 
 1. **Open Home Assistant's config folder.** On Home Assistant OS, the [Samba share](https://github.com/home-assistant/addons/tree/master/samba) add-on shows it on your network as `config`, and the File editor and Studio Code Server add-ons open it in the browser. On a Container install, it's the folder you mapped to `/config`.
-2. **Copy fonts into `lcars_fonts`.** They can be `.otf`, `.ttf`, `.woff2` or `.woff`, up to 2 MB each, with any names. There's no need to restart anything.
-3. **Pick one in LCARS.** In Kiosk Satellite, open **Settings > Plugin Manager > LCARS Voice Skin**, and under **Text**, open the **Font** picker. Your fonts are listed under **From Home Assistant**, named by their file names without the extension: `Helvetica Ultra Compressed.otf` shows as **Helvetica Ultra Compressed**. If they aren't there yet, press **Refresh** in the picker.
+2. **Copy fonts into `lcars_fonts`.** They can be `.otf`, `.ttf`, `.woff2` or `.woff`, up to 2 MB each. No restart needed.
+3. **Pick one in LCARS.** In Kiosk Satellite, open **Settings > Plugin Manager > LCARS Voice Skin**, and under **Text**, open the **Font** picker. Your fonts are listed under **From Home Assistant** by file name, so `Helvetica Ultra Compressed.otf` shows as **Helvetica Ultra Compressed**. If they aren't there yet, press **Refresh** in the picker.
 
 To remove a font, delete it from the folder. Removing the integration leaves the folder and its fonts where they are.
 
 ### What counts as a font
 
-- Only files directly in `lcars_fonts`, not in folders inside it. Files whose names start with a dot are skipped, and so are links.
-- Only names ending in `.otf`, `.ttf`, `.woff2` or `.woff`, in any capitals. Other files, such as notes, are ignored.
-- The file must really be a font: it's checked by its first bytes, not its name. A file named like a font that isn't one, or is over 2 MB, is left out and listed with why. When LCARS finds no fonts it can use, its plugin page names those files.
-- At most 100 fonts are listed, sorted by name.
+- Files directly in `lcars_fonts`, not in folders inside it. Files starting with a dot, and links, are skipped.
+- Names ending in `.otf`, `.ttf`, `.woff2` or `.woff`, in any capitals. Other files are ignored.
+- The file has to really be a font, checked by its first bytes. A file that isn't one, or is over 2 MB, is left out. When none of the files can be used, LCARS's plugin page names them and says why.
+- Up to 100 fonts, sorted by name.
 
 ## Privacy
 
-It reads files in the `lcars_fonts` folder only when asked, and never writes to them. It reads nothing else, sends nothing anywhere, and adds no entities. Any signed-in Home Assistant user can list and read the fonts, including users who aren't administrators, since a kiosk often signs in as one. Nobody can reach them without signing in.
+It reads the files in `lcars_fonts` only when asked, and never changes them. It reads nothing else, sends nothing anywhere and adds no entities. Any signed-in Home Assistant user can list and read the fonts, not just administrators, since a kiosk often signs in as a regular user. Nobody can get them without signing in.
 
 ## For developers
 
