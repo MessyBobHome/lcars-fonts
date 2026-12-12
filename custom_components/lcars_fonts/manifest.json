@@ -1,0 +1,18 @@
+{
+  "domain": "lcars_fonts",
+  "name": "LCARS Fonts",
+  "codeowners": [
+    "@MessyBobHome"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/MessyBobHome/lcars-fonts",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/MessyBobHome/lcars-fonts/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

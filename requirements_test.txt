@@ -1,0 +1,2 @@
+# The test harness pins a Home Assistant release.
+pytest-homeassistant-custom-component==0.13.375
