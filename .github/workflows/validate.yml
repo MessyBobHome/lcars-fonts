@@ -22,7 +22,15 @@ jobs:
     name: HACS
     runs-on: ubuntu-latest
     steps:
-      - uses: hacs/action@main
+      # HACS can only check public repositories, so skip it while this one is private.
+      - id: repo
+        run: echo "private=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.repo.outputs.private == 'true'
+        run: echo "::notice::Skipped the HACS check, which only works on public repositories."
+      - if: steps.repo.outputs.private == 'false'
+        uses: hacs/action@main
         with:
           category: integration
 
